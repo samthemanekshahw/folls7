@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<title>Bouncy Woods Unblocked - ubg235 Poki</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="Bouncy Woods" name="apple-mobile-web-app-title"/>
+<meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+<style>html,
+body {
+    touch-action: none;
+}
+
+body {
+    background-color: black;
+    margin: 0;
+    font-family: Souses, serif;
+}
+
+html,
+body,
+canvas {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    outline: none;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+}
+
+#rotate {
+    display: none;
+    position: fixed;
+    background-color: black;
+    z-index: 999;
+    margin: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+#rotate > svg {
+    display: block;
+    fill: white;
+    width: 33%;
+    height: 33%;
+}
+
+#canvas-container {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #EDAA64;
+}
+
+.sidebar {
+    display: flex;
+    flex: 1 1 auto;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#stats {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    color: white;
+    font-family: monospace;
+    background-color: black;
+    font-size: 10pt;
+    padding: 3pt 7pt;
+    border-top-right-radius: 6pt;
+}
+
+#editor-panels {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    overflow-y: auto;
+    transform-origin: top right;
+    padding: 10px;
+    visibility: hidden;
+}
+
+#editor-panels > div {
+    margin-bottom: 10px;
+}
+
+.disable-panel-input {
+    pointer-events: none;
+    cursor: not-allowed !important;
+    opacity: 66%;
+}
+</style>
+<style>#loading-spinner-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0,1);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.spinner-fadeout {
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+}
+
+.loading-spinner {
+    width: 64px;
+    height: 64px;
+}
+
+.loading-spinner div {
+    animation: lds-roller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    transform-origin: 32px 32px;
+}
+
+.loading-spinner div:after {
+    content: " ";
+    display: block;
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    margin: -3px 0 0 -3px;
+}
+
+.loading-spinner div:nth-child(1) {
+    animation-delay: -0.036s;
+}
+
+.loading-spinner div:nth-child(1):after {
+    top: 50px;
+    left: 50px;
+}
+
+.loading-spinner div:nth-child(2) {
+    animation-delay: -0.072s;
+}
+
+.loading-spinner div:nth-child(2):after {
+    top: 54px;
+    left: 45px;
+}
+
+.loading-spinner div:nth-child(3) {
+    animation-delay: -0.108s;
+}
+
+.loading-spinner div:nth-child(3):after {
+    top: 57px;
+    left: 39px;
+}
+
+.loading-spinner div:nth-child(4) {
+    animation-delay: -0.144s;
+}
+
+.loading-spinner div:nth-child(4):after {
+    top: 58px;
+    left: 32px;
+}
+
+.loading-spinner div:nth-child(5) {
+    animation-delay: -0.18s;
+}
+
+.loading-spinner div:nth-child(5):after {
+    top: 57px;
+    left: 25px;
+}
+
+.loading-spinner div:nth-child(6) {
+    animation-delay: -0.216s;
+}
+
+.loading-spinner div:nth-child(6):after {
+    top: 54px;
+    left: 19px;
+}
+
+.loading-spinner div:nth-child(7) {
+    animation-delay: -0.252s;
+}
+
+.loading-spinner div:nth-child(7):after {
+    top: 50px;
+    left: 14px;
+}
+
+.loading-spinner div:nth-child(8) {
+    animation-delay: -0.288s;
+}
+
+.loading-spinner div:nth-child(8):after {
+    top: 45px;
+    left: 10px;
+}
+
+@keyframes lds-roller {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+<div id="rotate">
+<svg viewbox="0 0 24 24">
+<path d="M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81 1.33-1.32zm-6.25-.77c-.59-.59-1.54-.59-2.12 0L1.75 8.11c-.59.59-.59 1.54 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12L10.23 1.75zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02-6.36 6.36zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81-1.33 1.32z"></path>
+</svg>
+</div>
+<div id="loading-spinner-container">
+<div class="loading-spinner" id="loading-spinner">
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+</div>
+</div>
+<div id="canvas-container"></div>
+<div id="editor-panels"></div>
+<script>window.environment = "deploy-poki"</script>
+<script>document.xURL= "https://poki.com/";
+
+if (typeof consoleLog== 'undefined') {
+  consoleLog= console.log;
+}
+
+var originalEval= eval;
+eval= function() {  
+  // consoleLog("--fx--eval--", arguments[0]);  
+  // debugger;  
+  arguments[0]= arguments[0].replace("aHR0cHM6Ly9wb2tpLmNvbS9zaXRlbG9jaw==", "I3ViZzIzNQ==");
+  arguments[0]= arguments[0].replace("'location'", "'xlocation'");
+  arguments[0]= arguments[0].replace("] = _0x3296f7;", "]==_0x3296f7;");
+  arguments[0]= arguments[0].replace("] = window[_0xcdc9(", "]==window[_0xcdc9(");
+  
+  
+  return originalEval.apply(this, arguments);
+}
+
+navigator.sendBeacon= function() {
+  consoleLog("--fx--navigator.sendBeacon--", arguments);
+}
+
+WebSocket= function() {
+  
+}
+
+xlocation= new Proxy(location, {
+  get: function(target, property, receiver) {
+    consoleLog("--fx--xlocation--get--property--", property);
+    let targetObj = target[property];
+    if (typeof targetObj == "function") {
+      return (...args) => target[property].apply(target, args);
+    } else {
+      if (property== "host" || property=="hostname") {
+        return "localhost";
+      }
+      if (property== "href") {
+        return "https://localhost/";
+      }
+      if (property== "origin") {
+        return "https://localhost/";
+      }
+      return targetObj;
+    }
+  },
+  set: function(target, property, receiver) {
+    consoleLog("--fx--xlocation--set--property--", property, receiver);
+    return true;
+  }
+});
+
+xwindow = new Proxy(window, {
+  get: function(target, property, receiver) {
+    // consoleLog("--fx--xWindow--property--", property, receiver);    
+    if (typeof target[property] == "function") {
+      return (...args) => target[property].apply(target,args);
+    } else {
+      if (property== "location") {
+        return target["xlocation"];        
+      }
+      // consoleLog("--fx--xwindow--targetObj--", targetObj);
+      return target[property];
+    }
+  }
+});
+// consoleLog(xwindow.location.href);
+// consoleLog("window.xlocation.href", window.xlocation.href);
+
+PokiSDK= function() {
+  // ***** UTILS *****
+  function loadJS(FILE_URL, callback) {
+    let scriptEle = document.createElement("script");
+  
+    scriptEle.setAttribute("src", FILE_URL);
+    scriptEle.setAttribute("type", "text/javascript");
+    scriptEle.setAttribute("async", true);
+  
+    document.body.appendChild(scriptEle);
+    
+    // Success
+    scriptEle.addEventListener("load", () => {
+      consoleLog("--fx--PokiSDK--loadJS Done--");
+      callback(true);
+    });
+    
+     // Error
+    scriptEle.addEventListener("error", () => {
+      consoleLog("--fx--PokiSDK--loadJS Error--");
+      callback(false);
+    });
+  }
+
+  this.getURLParam= function(name) {
+    return "";
+  }
+  
+  // ***** INIT *****
+  this.init= function() {
+    return new Promise((resolve, reject)=> {
+      resolve("InitDone");
+    });
+  }
+  
+  this.setDebug= function(debug) {
+    consoleLog("--fx--PokiSDK--setDebug--", debug);
+  }
+
+  this.setDebugTouchOverlayController= function (debug) {
+    consoleLog("--fx--PokiSDK--setDebugTouchOverlayController--", debug);
+  }
+  
+  this.isAdBlocked= function() {
+    consoleLog("--fx--PokiSDK--isAdBlocked--");    
+    return false;
+  }
+
+  this.happyTime= function(scale) {
+    consoleLog("--fx--PokiSDK--happyTime--", scale);    
+  }
+
+  // ***** LOADING *****  
+  this.gameLoadingStart= function(){
+    consoleLog("--fx--PokiSDK--gameLoadingStart--");
+  }
+  
+  this.gameLoadingProgress= function(progress){
+    consoleLog("--fx--PokiSDK--gameLoadingProgress--", progress);
+  }
+  
+  this.gameLoadingFinished= function(){
+    consoleLog("--fx--PokiSDK--gameLoadingFinished--");
+  }
+
+  // ***** GAME CONTROL *****
+  this.gameplayStart= function(){
+    consoleLog("--fx--PokiSDK--gameplayStart--");
+  }
+
+  this.gameplayStop= function() {
+    consoleLog("--fx--PokiSDK--gameplayStop--");
+  }
+
+  // ***** ADS CONTROL *****
+  this.commercialBreak= function(){
+    consoleLog("--fx--PokiSDK--commercialBreak--");
+    return new Promise((resolve, reject)=> {
+      loadJS("https://www.ubg235.com/ads/commercial.js", resolve);  
+    });
+  }
+
+  this.rewardedBreak= function() {
+   consoleLog("--fx--PokiSDK--rewardedBreak--");
+    return new Promise((resolve, reject)=> {
+      loadJS("https://www.ubg235.com/ads/rewarded.js", resolve);
+    }); 
+  }
+
+  this.displayAd= function() {
+    consoleLog("--fx--PokiSDK--displayAd--", arguments);
+  }
+
+  this.destroyAd= function() {
+    consoleLog("--fx--PokiSDK--destroyAd--", arguments);
+  }
+}
+
+PokiSDK.prototype.initWithVideoHB= function() {
+  consoleLog("--fx--PokiSDK--initWithVideoHB--");
+  return new Promise((resolve, reject)=> {
+    resolve("")
+  });
+}
+
+PokiSDK.prototype.customEvent= function() {
+  consoleLog("--fx--PokiSDK--customEvent--");
+}
+
+PokiSDK= new PokiSDK();
+</script>
+<script src="js/bundle.min.js?v=680" type="text/javascript"></script>
+<script src="js/game.min.js?v=680" type="text/javascript"></script>
+<script>function loadGoogleAnalytics(id) {
+    // Google tag (gtag.js)
+    var firstScript= document.getElementsByTagName("script")[0];
+    newScript= document.createElement("script");
+    newScript.async= "";
+    newScript.src= "https://www.googletagmanager.com/gtag/js?id="+ id;
+    firstScript.parentNode.insertBefore(newScript, firstScript);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', id);
+}
+
+window.addEventListener("load", function() {
+    if (navigator.webdriver) {
+      console.log('Bot Browser');
+      loadGoogleAnalytics("G-LE1ZGTPC77");
+
+    } else {
+      console.log('Human Browser');
+      loadGoogleAnalytics("G-E7D3EVY6HR");
+    }
+});
+</script>
+</body>
+</html>
